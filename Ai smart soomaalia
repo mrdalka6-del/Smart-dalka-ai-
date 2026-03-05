@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Soomaaliya - Dhammaan AI Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tool-card {
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                        🤖
+                    </div>
+                    <span class="font-bold text-xl">AI Tools SO</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="text-sm text-gray-300 hover:text-white">Home</a>
+                    <a href="#tools" class="text-sm text-gray-300 hover:text-white">Tools</a>
+                    <a href="#about" class="text-sm text-gray-300 hover:text-white">About</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="animate-float mb-8">
+                <span class="text-6xl">🚀</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                Dhammaan <span class="gradient-text">AI Tools</span><br>
+                Hal Meel
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                Hel AI tools ugu fiican ee video, image, text, iyo translation. Dhammaan waa bilaash.
+            </p>
+            <button onclick="document.getElementById('tools').scrollIntoView({behavior: 'smooth'})" 
+                class="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full font-bold text-lg hover:scale-105 transition-transform">
+                Start Exploring →
+            </button>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="filterTools('all')" class="category-btn active px-6 py-3 rounded-full border border-white/20 text-sm font-medium transition-all" data-category="all">
+                    Dhammaan
+                </button>
+                <button onclick="filterTools('video')" class="category-btn px-6 py-3 rounded-full border border-white/20 text-sm font-medium transition-all" data-category="video">
+                    🎥 Video
+                </button>
+                <button onclick="filterTools('image')" class="category-btn px-6 py-3 rounded-full border border-white/20 text-sm font-medium transition-all" data-category="image">
+                    🎨 Image
+                </button>
+                <button onclick="filterTools('text')" class="category-btn px-6 py-3 rounded-full border border-white/20 text-sm font-medium transition-all" data-category="text">
+                    ✍️ Text
+                </button>
+                <button onclick="filterTools('translation')" class="category-btn px-6 py-3 rounded-full border border-white/20 text-sm font-medium transition-all" data-category="translation">
+                    🌐 Translation
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="max-w-md mx-auto mb-12">
+                <input type="text" id="searchInput" placeholder="Search tools..." 
+                    class="w-full px-6 py-4 glass rounded-full text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                    oninput="searchTools(this.value)">
+            </div>
+
+            <!-- Tools Grid -->
+            <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tools will be loaded here -->
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" class="hidden text-center py-12">
+                <p class="text-2xl mb-2">😕</p>
+                <p class="text-gray-400">No tools found</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 px-4 mt-20">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-400">Made with ❤️ for Somali Tech Community</p>
+            <p class="text-sm text-gray-600 mt-2">© 2024 AI Tools SO</p>
+        </div>
+    </footer>
+
+    <script>
+        // AI Tools Data
+        const tools = [
+            // VIDEO TOOLS
+            {
+                id: 1,
+                name: "Runway ML",
+                category: "video",
+                icon: "🎬",
+                description: "Samee video AI adag adigoo isticmaalaya text kaliya",
+                features: ["Text-to-Video", "Green Screen", "Motion Tracking"],
+                link: "https://runwayml.com",
+                color: "from-blue-500 to-cyan-500"
+            },
+            {
+                id: 2,
+                name: "Pika Labs",
+                category: "video",
+                icon: "🎥",
+                description: "AI video generation oo bilaash ah",
+                features: ["Discord Bot", "Quick Generation", "High Quality"],
+                link: "https://pika.art",
+                color: "from-purple-500 to-pink-500"
+            },
+            {
+                id: 3,
+                name: "Synthesia",
+                category: "video",
+                icon: "🗣️",
+                description: "Samee video leh avatars AI ah",
+                features: ["120+ Languages", "AI Avatars", "Text-to-Speech"],
+                link: "https://synthesia.io",
+                color: "from-green-500 to-teal-500"
+            },
+            {
+                id: 4,
+                name: "Descript",
+                category: "video",
+                icon: "✂️",
+                description: "Edit video sida aad u edit gareyso document",
+                features: ["Transcription", "Overdub", "Screen Recording"],
+                link: "https://descript.com",
+                color: "from-orange-500 to-red-500"
+            },
+
+            // IMAGE TOOLS
+            {
+                id: 5,
+                name: "Midjourney",
+                category: "image",
+                icon: "🎨",
+                description: "Samee sawiro artistic ah tayo sare leh",
+                features: ["Discord", "High Quality", "Artistic Styles"],
+                link: "https://midjourney.com",
+                color: "from-purple-600 to-indigo-600"
+            },
+            {
+                id: 6,
+                name: "DALL-E 3",
+                category: "image",
+                icon: "🖼️",
+                description: "OpenAI image generator ugu cas",
+                features: ["ChatGPT Integration", "Realistic", "Text in Images"],
+                link: "https://openai.com/dall-e-3",
+                color: "from-teal-500 to-green-500"
+            },
+            {
+                id: 7,
+                name: "Stable Diffusion",
+                category: "image",
+                icon: "🌟",
+                description: "Open source image generation bilaash ah",
+                features: ["Free", "Unlimited", "Local Install"],
+                link: "https://stability.ai",
+                color: "from-blue-600 to-purple-600"
+            },
+            {
+                id: 8,
+                name: "Adobe Firefly",
+                category: "image",
+                icon: "🔥",
+                description: "Adobe AI tools for creative professionals",
+                features: ["Generative Fill", "Text Effects", "Safe for Commercial"],
+                link: "https://adobe.com/firefly",
+                color: "from-orange-500 to-red-500"
+            },
+            {
+                id: 9,
+                name: "Leonardo.ai",
+                category: "image",
+                icon: "🎭",
+                description: "Game assets iyo concept art",
+                features: ["Free Daily Credits", "3D Textures", "Animation"],
+                link: "https://leonardo.ai",
+                color: "from-pink-500 to-rose-500"
+            },
+
+            // TEXT TOOLS
+            {
+                id: 10,
+                name: "ChatGPT",
+                category: "text",
+                icon: "💬",
+                description: "AI chatbot ugu caansan adduunka",
+                features: ["GPT-4", "Web Browsing", "Code Writing"],
+                link: "https://chat.openai.com",
+                color: "from-green-500 to-emerald-500"
+            },
+            {
+                id: 11,
+                name: "Claude",
+                category: "text",
+                icon: "🧠",
+                description: "Anthropic AI oo xoog badan",
+                features: ["Long Context", "Document Analysis", "Coding"],
+                link: "https://claude.ai",
+                color: "from-orange-400 to-amber-500"
+            },
+            {
+                id: 12,
+                name: "Jasper",
+                category: "text",
+                icon: "📝",
+                description: "AI writing for marketing professionals",
+                features: ["SEO Mode", "Brand Voice", "Templates"],
+                link: "https://jasper.ai",
+                color: "from-blue-500 to-indigo-500"
+            },
+            {
+                id: 13,
+                name: "Copy.ai",
+                category: "text",
+                icon: "✍️",
+                description: "AI copywriting automation",
+                features: ["90+ Templates", "Blog Wizard", "Email Sequences"],
+                link: "https://copy.ai",
+                color: "from-purple-500 to-violet-500"
+            },
+            {
+                id: 14,
+                name: "Grammarly",
+                category: "text",
+                icon: "✨",
+                description: "Writing assistant and grammar checker",
+                features: ["Grammar Check", "Tone Adjustment", "Plagiarism"],
+                link: "https://grammarly.com",
+                color: "from-green-600 to-teal-600"
+            },
+
+            // TRANSLATION TOOLS
+            {
+                id: 15,
+                name: "DeepL",
+                category: "translation",
+                icon: "🌍",
+                description: "Translation ugu saxda badan",
+                features: ["31 Languages", "Document Translation", "API"],
+                link: "https://deepl.com",
+                color: "from-blue-700 to-indigo-700"
+            },
+            {
+                id: 16,
+                name: "Google Translate",
+                category: "translation",
+                icon: "🔤",
+                description: "Translation bilaash ah 133 luuqad",
+                features: ["Camera Translation", "Conversation", "Offline"],
+                link: "https://translate.google.com",
+                color: "from-blue-500 to-green-500"
+            },
+            {
+                id: 17,
+                name: "Smartcat",
+                category: "translation",
+                icon: "🐱",
+                description: "Platform for professional translators",
+                features: ["CAT Tool", "Marketplace", "Automation"],
+                link: "https://smartcat.com",
+                color: "from-yellow-500 to-orange-500"
+            },
+            {
+                id: 18,
+                name: "Sonix AI",
+                category: "translation",
+                icon: "🎧",
+                description: "Audio/video transcription and translation",
+                features: ["40+ Languages", "Speaker ID", "Timecodes"],
+                link: "https://sonix.ai",
+                color: "from-red-500 to-pink-500"
+            }
+        ];
+
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTools();
+        });
+
+        // Render Tools
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            let filtered = tools;
+            
+            // Filter by category
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(t => t.category === currentFilter);
+            }
+            
+            // Filter by search
+            if (searchTerm) {
+                filtered = filtered.filter(t => 
+                    t.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    t.description.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+            
+            // Show/Hide no results
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            // Render cards
+            grid.innerHTML = filtered.map(tool => `
+                <div class="tool-card glass rounded-2xl p-6 border border-white/10">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${tool.color} flex items-center justify-center text-3xl">
+                            ${tool.icon}
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs bg-white/10 capitalize">
+                            ${tool.category}
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-2">${tool.name}</h3>
+                    <p class="text-gray-400 text-sm mb-4">${tool.description}</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        ${tool.features.map(f => `
+                            <span class="text-xs px-2 py-1 rounded bg-white/5 text-gray-300">${f}</span>
+                        `).join('')}
+                    </div>
+                    
+                    <a href="${tool.link}" target="_blank" 
+                        class="block w-full py-3 text-center bg-gradient-to-r ${tool.color} rounded-xl font-semibold hover:opacity-90 transition-opacity">
+                        Try Now →
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Filter Function
+        function filterTools(category) {
+            currentFilter = category;
+            
+            // Update buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+            
+            // Animate
+            const grid = document.getElementById('toolsGrid');
+            grid.style.opacity = '0';
+            
+            setTimeout(() => {
+                renderTools();
+                grid.style.transition = 'opacity 0.3s';
+                grid.style.opacity = '1';
+            }, 200);
+        }
+
+        // Search Function
+        function searchTools(term) {
+            searchTerm = term;
+            renderTools();
+        }
+    </script>
+
+</body>
+</html>
